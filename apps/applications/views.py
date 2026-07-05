@@ -3,6 +3,7 @@ from rest_framework import permissions, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
+from drf_spectacular.utils import extend_schema
 
 from .models import ProjectApplication
 from .permissions import IsApplicationOwnerOrProjectManager, can_manage_project
@@ -10,6 +11,7 @@ from .serializers import ProjectApplicationSerializer
 from .services import approve_application, reject_application
 
 
+@extend_schema(tags=["Applications"])
 class ApplicationViewSet(viewsets.ModelViewSet):
     serializer_class = ProjectApplicationSerializer
     permission_classes = (permissions.IsAuthenticated, IsApplicationOwnerOrProjectManager)

@@ -3,6 +3,7 @@ from rest_framework import permissions, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
+from drf_spectacular.utils import extend_schema
 
 from apps.applications.permissions import can_manage_project
 from .models import Participation
@@ -10,6 +11,7 @@ from .serializers import ParticipationSerializer
 from .services import complete_participation
 
 
+@extend_schema(tags=["Participation"])
 class ParticipationViewSet(viewsets.ModelViewSet):
     serializer_class = ParticipationSerializer
     permission_classes = (permissions.IsAuthenticated,)

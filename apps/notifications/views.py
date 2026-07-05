@@ -1,11 +1,13 @@
 from rest_framework import permissions, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
+from drf_spectacular.utils import extend_schema
 
 from .models import Notification
 from .serializers import NotificationSerializer
 
 
+@extend_schema(tags=["Notifications"])
 class NotificationViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = NotificationSerializer
     permission_classes = (permissions.IsAuthenticated,)

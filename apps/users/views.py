@@ -3,6 +3,8 @@ from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenObtainPairView
+from drf_spectacular.utils import extend_schema
+from rest_framework.views import APIView
 
 from .serializers import (
     CustomTokenObtainPairSerializer,
@@ -12,6 +14,7 @@ from .serializers import (
 )
 
 
+@extend_schema(tags=["Authentication"])
 class RegisterView(generics.CreateAPIView):
     serializer_class = RegisterSerializer
     permission_classes = (permissions.AllowAny,)
@@ -19,10 +22,12 @@ class RegisterView(generics.CreateAPIView):
     throttle_scope = 'register'
 
 
+@extend_schema(tags=["Authentication"])
 class CustomTokenObtainPairView(TokenObtainPairView):
     serializer_class = CustomTokenObtainPairSerializer
 
 
+@extend_schema(tags=["Authentication"])
 class MeView(generics.RetrieveUpdateAPIView):
     serializer_class = UserSerializer
     permission_classes = (permissions.IsAuthenticated,)
@@ -31,6 +36,7 @@ class MeView(generics.RetrieveUpdateAPIView):
         return self.request.user
 
 
+@extend_schema(tags=["Authentication"])
 class LogoutView(generics.GenericAPIView):
     serializer_class = LogoutSerializer
     permission_classes = (permissions.IsAuthenticated,)

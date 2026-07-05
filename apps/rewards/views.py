@@ -1,13 +1,14 @@
 from rest_framework import permissions, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
+from drf_spectacular.utils import extend_schema
 
 from apps.common.permissions import IsAdminOrReadOnly
 from .models import Reward, RewardRedemption
 from .serializers import RewardRedemptionSerializer, RewardSerializer
 from .services import redeem_reward, reject_redemption
 
-
+@extend_schema(tags=["Rewards"])
 class RewardViewSet(viewsets.ModelViewSet):
     serializer_class = RewardSerializer
     permission_classes = (IsAdminOrReadOnly,)
@@ -27,7 +28,7 @@ class RewardViewSet(viewsets.ModelViewSet):
         redemption = redeem_reward(user=request.user, reward=self.get_object(), delivery_address=address)
         return Response(RewardRedemptionSerializer(redemption).data, status=status.HTTP_201_CREATED)
 
-
+@extend_schema(tags=["Rewards"])
 class RewardRedemptionViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = RewardRedemptionSerializer
     permission_classes = (permissions.IsAuthenticated,)

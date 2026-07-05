@@ -2,12 +2,13 @@ from django.db.models import Q
 from rest_framework import permissions, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
+from drf_spectacular.utils import extend_schema
 
 from .models import Project
 from .permissions import IsProjectManagerOrReadOnly
 from .serializers import ProjectSerializer
 
-
+@extend_schema(tags=["Projects"])
 class ProjectViewSet(viewsets.ModelViewSet):
     serializer_class = ProjectSerializer
     permission_classes = (permissions.IsAuthenticatedOrReadOnly, IsProjectManagerOrReadOnly)

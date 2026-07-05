@@ -2,8 +2,10 @@ from rest_framework import permissions, viewsets
 from .models import Organization
 from .permissions import IsOrganizationManagerOrReadOnly
 from .serializers import OrganizationSerializer
+from drf_spectacular.utils import extend_schema
 
 
+@extend_schema(tags=["Organizations"])
 class OrganizationViewSet(viewsets.ModelViewSet):
     serializer_class = OrganizationSerializer
     permission_classes = (permissions.IsAuthenticatedOrReadOnly, IsOrganizationManagerOrReadOnly)

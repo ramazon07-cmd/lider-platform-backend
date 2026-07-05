@@ -3,8 +3,9 @@ from rest_framework import generics, permissions, viewsets
 from apps.users.models import User
 from .models import PointTransaction
 from .serializers import LeaderboardUserSerializer, PointTransactionSerializer
+from drf_spectacular.utils import extend_schema
 
-
+@extend_schema(tags=["Points"])
 class PointTransactionViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = PointTransactionSerializer
     permission_classes = (permissions.IsAuthenticated,)
@@ -16,7 +17,7 @@ class PointTransactionViewSet(viewsets.ReadOnlyModelViewSet):
             return qs.none()
         return qs if self.request.user.is_staff else qs.filter(user=self.request.user)
 
-
+@extend_schema(tags=["Points"])
 class LeaderboardView(generics.ListAPIView):
     serializer_class = LeaderboardUserSerializer
     permission_classes = (permissions.AllowAny,)

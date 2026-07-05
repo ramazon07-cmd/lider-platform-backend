@@ -2,13 +2,14 @@ from django.utils import timezone
 from rest_framework import permissions, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
+from drf_spectacular.utils import extend_schema
 
 from apps.common.permissions import IsAdminOrReadOnly
 from .models import SubscriptionPlan, UserSubscription
 from .serializers import SubscriptionPlanSerializer, UserSubscriptionSerializer
 from .services import get_active_subscription
 
-
+@extend_schema(tags=['Subscriptions'])
 class SubscriptionPlanViewSet(viewsets.ModelViewSet):
     serializer_class = SubscriptionPlanSerializer
     permission_classes = (IsAdminOrReadOnly,)
@@ -16,6 +17,7 @@ class SubscriptionPlanViewSet(viewsets.ModelViewSet):
     filterset_fields = ('is_active',)
 
 
+@extend_schema(tags=['Subscriptions'])
 class UserSubscriptionViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = UserSubscriptionSerializer
     permission_classes = (permissions.IsAuthenticated,)
