@@ -1,4 +1,4 @@
-from django.db.models import Q
+from django.db.models import Q, Count
 from rest_framework import permissions, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -18,7 +18,12 @@ class ProjectViewSet(viewsets.ModelViewSet):
     lookup_field = 'slug'
 
     def get_queryset(self):
-        qs = Project.objects.select_related('organization', 'region', 'district', 'created_by').prefetch_related('questions')
+        qs = (
+            Project.objects
+            .select_related('organization', 'region', 'district', 'created_by')
+            .prefetch_related('questions')
+            .annotate(applicants_count=Count('applications', distinct=True))
+        )
         user = self.request.user
         if not user.is_authenticated:
             return qs.filter(status=Project.Status.PUBLISHED)

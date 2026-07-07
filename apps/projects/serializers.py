@@ -13,6 +13,9 @@ class ProjectQuestionSerializer(serializers.ModelSerializer):
 class ProjectSerializer(serializers.ModelSerializer):
     questions = ProjectQuestionSerializer(many=True, required=False)
     organization_name = serializers.CharField(source='organization.name', read_only=True)
+    region_name = serializers.CharField(source='region.name', read_only=True)
+    district_name = serializers.CharField(source='district.name', read_only=True)
+    applicants_count = serializers.IntegerField(read_only=True)
 
     class Meta:
         model = Project
@@ -21,7 +24,7 @@ class ProjectSerializer(serializers.ModelSerializer):
             'description', 'cover_image', 'application_deadline', 'event_start', 'event_end',
             'region', 'district', 'address', 'latitude', 'longitude', 'volunteer_limit',
             'points', 'requirements', 'status', 'is_premium_only', 'created_by',
-            'questions', 'created_at', 'updated_at'
+            'questions', 'created_at', 'updated_at', 'applicants_count', 'region_name', 'district_name'
         )
         read_only_fields = ('id', 'slug', 'created_by', 'created_at', 'updated_at')
 

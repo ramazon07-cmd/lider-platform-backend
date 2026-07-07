@@ -25,6 +25,10 @@ class ProjectApplicationSerializer(serializers.ModelSerializer):
     answers_detail = ApplicationAnswerSerializer(source='answers', many=True, read_only=True)
     project_title = serializers.CharField(source='project.title', read_only=True)
     applicant_name = serializers.SerializerMethodField()
+    organization_name = serializers.CharField(source='project.organization.name', read_only=True)
+    event_start = serializers.DateTimeField(source='project.event_start', read_only=True)
+    address = serializers.CharField(source='project.address', read_only=True)
+    points = serializers.IntegerField(source='project.points', read_only=True)
 
     class Meta:
         model = ProjectApplication
@@ -32,7 +36,7 @@ class ProjectApplicationSerializer(serializers.ModelSerializer):
             'id', 'user', 'project', 'project_title', 'applicant_name', 'motivation',
             'experience', 'education_place', 'answers', 'answers_detail', 'status',
             'priority_score', 'reviewed_by', 'reviewed_at', 'rejection_reason',
-            'created_at', 'updated_at'
+            'created_at', 'updated_at', 'organization_name', 'event_start', 'address', 'points'
         )
         read_only_fields = (
             'id', 'user', 'status', 'priority_score', 'reviewed_by', 'reviewed_at',

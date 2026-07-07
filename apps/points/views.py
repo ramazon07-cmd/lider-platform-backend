@@ -1,5 +1,5 @@
 from rest_framework import generics, permissions, viewsets
-
+from django.db.models import Count, Q
 from apps.users.models import User
 from .models import PointTransaction
 from .serializers import LeaderboardUserSerializer, PointTransactionSerializer
@@ -28,4 +28,12 @@ class LeaderboardView(generics.ListAPIView):
         region = self.request.query_params.get('region')
         if region:
             qs = qs.filter(region_id=region)
-        return qs[:100]
+        return (
+            qs.annotate(
+                completed_projects=Count(
+                    'participations',
+                    filter=Q(participations__status='COMPLETED'),
+                    distinct=True,
+                )
+            )[:100]
+        )

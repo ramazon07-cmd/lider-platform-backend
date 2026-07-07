@@ -5,7 +5,7 @@ from .models import Reward, RewardRedemption
 class RewardSerializer(serializers.ModelSerializer):
     class Meta:
         model = Reward
-        fields = ('id', 'name', 'image', 'description', 'required_points', 'stock', 'is_active')
+        fields = ('id', 'name', 'image', 'description', 'required_points', 'stock', 'is_active', 'category')
 
 
 class RewardRedemptionSerializer(serializers.ModelSerializer):

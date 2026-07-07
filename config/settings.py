@@ -19,6 +19,8 @@ SECRET_KEY = (
 )
 DEBUG = os.getenv('DEBUG', 'False' if IS_VERCEL else 'True').lower() == 'true'
 
+if not DEBUG and SECRET_KEY.startswith('dev-only'):
+    raise RuntimeError('Production uchun DJANGO_SECRET_KEY majburiy.')
 
 def csv_env(name: str, default: str = '') -> list[str]:
     return [item.strip() for item in os.getenv(name, default).split(',') if item.strip()]
@@ -168,6 +170,8 @@ AUTH_USER_MODEL = 'users.User'
 CORS_ALLOWED_ORIGINS = csv_env('CORS_ALLOWED_ORIGINS', 'http://localhost:3000')
 CSRF_TRUSTED_ORIGINS = csv_env('CSRF_TRUSTED_ORIGINS', 'http://localhost:3000')
 CORS_ALLOW_CREDENTIALS = False
+
+SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (

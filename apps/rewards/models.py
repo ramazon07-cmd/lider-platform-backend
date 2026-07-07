@@ -7,6 +7,7 @@ from apps.common.models import TimeStampedModel
 class Reward(TimeStampedModel):
     name = models.CharField(max_length=180)
     image = models.ImageField(upload_to='rewards/', blank=True)
+    category = models.CharField(max_length=80, blank=True, default='Merch')
     description = models.TextField(blank=True)
     required_points = models.PositiveIntegerField()
     stock = models.PositiveIntegerField(default=0)

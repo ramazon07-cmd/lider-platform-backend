@@ -7,11 +7,13 @@ from .models import User
 
 
 class UserSerializer(serializers.ModelSerializer):
+    region_name = serializers.CharField(source='region.name', read_only=True)
+    district_name = serializers.CharField(source='district.name', read_only=True)
     class Meta:
         model = User
         fields = (
             'id', 'email', 'first_name', 'last_name', 'phone', 'birth_date',
-            'avatar', 'region', 'district', 'role', 'total_points', 'date_joined'
+            'avatar', 'region', 'district', 'role', 'total_points', 'date_joined', 'region_name', 'district_name'
         )
         read_only_fields = ('id', 'role', 'total_points', 'date_joined')
 
